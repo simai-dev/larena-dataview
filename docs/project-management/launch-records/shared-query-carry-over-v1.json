@@ -42,7 +42,8 @@
     "docs/developer/registered-query-boundary.md",
     "tests/Unit/MinimalCmsDependencyContractTest.php",
     "module.yaml",
-    "scripts/check-delivery-manifest.php"
+    "scripts/check-delivery-manifest.php",
+    ".github/workflows/larena-package-ci.yml"
   ],
   "scope": "Widen DataviewQuery to the shared operator vocabulary of every view (relative ranges stay relative and are resolved by the host), let each view type declare which parts of the query it honours, and carry a query to another view type while naming what was dropped. Registered public sources keep validating operators against their own registrations, so their behaviour does not change. Each view type also declares its field roles and the field types that may fill them; a binding never falls back to an arbitrary field.",
   "requirements": [

@@ -47,7 +47,8 @@
     "docs/developer/registered-query-boundary.md",
     "tests/Unit/MinimalCmsDependencyContractTest.php",
     "module.yaml",
-    "scripts/check-delivery-manifest.php"
+    "scripts/check-delivery-manifest.php",
+    ".github/workflows/larena-package-ci.yml"
   ],
   "forbidden_files": [
     "config/*",
