@@ -13,8 +13,9 @@ final readonly class DataviewQuery
      * type and by the source that evaluates it; relative ranges stay relative here and are resolved
      * by the host at query time.
      */
-    public const OPERATORS = ['eq', 'in', 'contains', 'starts_with', 'gt', 'gte', 'lt', 'lte', 'between', 'today', 'week', 'month'];
+    public const OPERATORS = ['eq', 'in', 'kind_in', 'contains', 'starts_with', 'gt', 'gte', 'lt', 'lte', 'between', 'period', 'last_days', 'next_days', 'today', 'week', 'month'];
 
+    /** The relative ranges named by the operator alone; `period`, `last_days` and `next_days` carry a value. */
     public const RELATIVE_OPERATORS = ['today', 'week', 'month'];
 
     /**
@@ -108,7 +109,7 @@ final readonly class DataviewQuery
         return match (true) {
             in_array($operator, self::RELATIVE_OPERATORS, true) => $value === null,
             $operator === 'between' => is_array($value) && count($value) === 2,
-            $operator === 'in' => is_array($value) && $value !== [],
+            in_array($operator, ['in', 'kind_in'], true) => is_array($value) && $value !== [],
             default => !is_array($value),
         };
     }

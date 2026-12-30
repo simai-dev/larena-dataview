@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `DataviewQuery`: the conditions `period`, `last_days`, `next_days` and `kind_in`, each with its value.
 - `DataviewViewType::layout()` and `fromLayout()`: a view type in the layout words of simai.view-config/1 (a kanban is a `board`; a gantt has no layout of its own in version 1, where `timeline` is reserved). Test in `DataviewSixViewRuntimeTest`.
 - Declaration hygiene (2026-10-29): the unused `require` of `larena/core` and `larena/property` is dropped; the package names no Larena package in its code.
 - Added a fail-closed registered source-adapter contract and registry so domain packages can contribute authorized datasets without Dataview owning their records, permissions or presentation.
